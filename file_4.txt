@@ -1,1 +1,1 @@
-B2 modified file_4.txt - enhanced features
+C4 changed file_4.txt - refactored with new API
