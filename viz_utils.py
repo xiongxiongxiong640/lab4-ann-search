@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def build_visualization_payload(ids, vectors, gene_names, limit=160, heatmap_rows=18, heatmap_cols=12):
+def build_visualization_payload(ids, vectors, gene_names, limit=200, heatmap_rows=20, heatmap_cols=16):
     matrix = np.asarray(vectors, dtype=float)
     if matrix.size == 0:
         return {"points": [], "heatmap": [], "genes": [], "summary": {}}
