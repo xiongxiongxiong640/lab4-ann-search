@@ -9,7 +9,7 @@ from viz_utils import build_visualization_payload
 
 
 app = Flask(__name__)
-app.secret_key = "ann-demo-secret"
+app.secret_key = "ann-demo-secret-v2"
 
 USERS = {
     "admin": {"password": "admin123", "role": "管理员"},

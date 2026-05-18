@@ -70,7 +70,7 @@ class ExactIndex:
 class LSHIndex:
     """Random-hyperplane LSH for small and medium high-dimensional vectors."""
 
-    def __init__(self, metric: str = "cosine", planes: int = 12, tables: int = 6, seed: int = 42):
+    def __init__(self, metric: str = "cosine", planes: int = 16, tables: int = 8, seed: int = 42):
         self.metric = metric
         self.planes = planes
         self.tables = tables

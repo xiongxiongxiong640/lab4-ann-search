@@ -6,7 +6,7 @@ from typing import Iterable, Tuple
 import numpy as np
 
 
-def generate_demo_dataset(cells: int = 600, genes: int = 32, seed: int = 12) -> Tuple[list[str], np.ndarray, list[str]]:
+def generate_demo_dataset(cells: int = 800, genes: int = 64, seed: int = 12) -> Tuple[list[str], np.ndarray, list[str]]:
     rng = np.random.default_rng(seed)
     clusters = 5
     centers = rng.gamma(shape=2.0, scale=1.4, size=(clusters, genes))
