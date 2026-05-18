@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>性能评测</h1>
+  <p>用随机查询样本比较精确检索与 LSH 近似检索，统计平均耗时和 Recall@k。</p>
+</header>
+
+<section class="panel">
+  <form method="post" class="form-row">
+    <label>查询样本数<input type="number" name="sample_size" value="{{ metrics.sample_size }}" min="1" max="200"></label>
+    <label>k<input type="number" name="k" value="{{ metrics.k }}" min="1" max="50"></label>
+    <button type="submit">重新评测</button>
+  </form>
+</section>
+
+<section class="stats">
+  <article class="stat">
+    <span>Recall@{{ metrics.k }}</span>
+    <strong>{{ "%.3f"|format(metrics.recall) }}</strong>
+  </article>
+  <article class="stat">
+    <span>精确检索平均耗时</span>
+    <strong>{{ "%.3f"|format(metrics.exact_ms) }} ms</strong>
+  </article>
+  <article class="stat">
+    <span>LSH 平均耗时</span>
+    <strong>{{ "%.3f"|format(metrics.lsh_ms) }} ms</strong>
+  </article>
+</section>
+{% endblock %}

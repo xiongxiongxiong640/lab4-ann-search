@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>系统概览</h1>
+  <p>当前数据集：{{ dataset.name }}，{{ dataset.ids|length }} 个细胞，{{ dataset.genes|length }} 维特征。</p>
+</header>
+
+<section class="stats">
+  <article class="stat">
+    <span>样本规模</span>
+    <strong>{{ dataset.ids|length }}</strong>
+  </article>
+  <article class="stat">
+    <span>向量维度</span>
+    <strong>{{ dataset.genes|length }}</strong>
+  </article>
+  <article class="stat">
+    <span>LSH Recall@{{ metrics.k }}</span>
+    <strong>{{ "%.2f"|format(metrics.recall) }}</strong>
+  </article>
+  <article class="stat">
+    <span>平均检索耗时</span>
+    <strong>{{ "%.2f"|format(metrics.lsh_ms) }} ms</strong>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>功能模块</h2>
+  <div class="module-grid">
+    <div>用户信息模块</div>
+    <div>数据管理模块</div>
+    <div>索引构建模块</div>
+    <div>查询检索模块</div>
+    <div>可视化展示模块</div>
+    <div>性能评测模块</div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth">
+  <form method="post" class="panel auth-panel">
+    <h1>登录系统</h1>
+    <label>账号<input name="username" value="admin" required></label>
+    <label>密码<input name="password" type="password" value="admin123" required></label>
+    <button type="submit">登录</button>
+    <a href="{{ url_for('register') }}">注册普通用户</a>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>单细胞 ANN 检索系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">单细胞 ANN</div>
+    {% if current_user %}
+      <nav>
+        <a href="{{ url_for('dashboard') }}">概览</a>
+        <a href="{{ url_for('data_page') }}">数据管理</a>
+        <a href="{{ url_for('search') }}">相似检索</a>
+        <a href="{{ url_for('visualize') }}">可视化展示</a>
+        <a href="{{ url_for('evaluate') }}">性能评测</a>
+        {% if current_role == '管理员' %}
+          <a href="{{ url_for('users') }}">用户管理</a>
+        {% endif %}
+      </nav>
+      <div class="account">
+        <span>{{ current_user }} · {{ current_role }}</span>
+        <a href="{{ url_for('logout') }}">退出</a>
+      </div>
+    {% endif %}
+  </aside>
+  <main class="main">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="notice">
+          {% for message in messages %}
+            <span>{{ message }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

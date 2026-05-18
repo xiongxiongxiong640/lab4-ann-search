@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>相似检索</h1>
+  <p>输入细胞编号或高维查询向量，返回 top-k 相似细胞及距离分数。</p>
+</header>
+
+<section class="panel">
+  <form method="post" class="search-form">
+    <div class="form-row">
+      <label>索引类型
+        <select name="index_type">
+          <option value="lsh">LSH 近似检索</option>
+          <option value="exact">精确检索</option>
+        </select>
+      </label>
+      <label>返回数量
+        <input type="number" name="k" value="5" min="1" max="50">
+      </label>
+      <label>查询方式
+        <select name="query_mode">
+          <option value="cell">按细胞编号</option>
+          <option value="vector">按查询向量</option>
+        </select>
+      </label>
+    </div>
+    <label>细胞编号
+      <input name="cell_id" value="{{ dataset.ids[0] if dataset.ids else '' }}">
+    </label>
+    <label>查询向量
+      <textarea name="query_vector" rows="4" placeholder="例如：0.12,0.03,0.45,...">{{ query_text }}</textarea>
+    </label>
+    <button type="submit">开始检索</button>
+  </form>
+</section>
+
+{% if search_result %}
+<section class="panel">
+  <h2>检索结果</h2>
+  <div class="result-meta">
+    <span>耗时 {{ "%.3f"|format(search_result.elapsed_ms) }} ms</span>
+    <span>候选集 {{ search_result.candidates }} 个</span>
+  </div>
+  <table>
+    <thead><tr><th>排名</th><th>细胞编号</th><th>距离</th><th>相似分数</th></tr></thead>
+    <tbody>
+      {% for item in search_result.results %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ item.cell_id }}</td>
+          <td>{{ "%.6f"|format(item.distance) }}</td>
+          <td><span class="bar"><i style="width: {{ (item.score * 100)|round(0) }}%"></i></span>{{ "%.4f"|format(item.score) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

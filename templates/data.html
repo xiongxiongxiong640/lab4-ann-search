@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>数据管理</h1>
+  <p>支持 CSV 导入，系统会执行缺失值处理、log1p 变换和向量归一化，并重建检索索引。</p>
+</header>
+
+<section class="panel">
+  <form method="post" enctype="multipart/form-data" class="form-row">
+    <input type="hidden" name="action" value="upload">
+    <label>距离度量
+      <select name="metric">
+        <option value="cosine">Cosine</option>
+        <option value="euclidean">Euclidean</option>
+      </select>
+    </label>
+    <label>CSV 文件<input type="file" name="dataset" accept=".csv"></label>
+    <button type="submit">导入并构建索引</button>
+  </form>
+  <form method="post" class="inline-form">
+    <input type="hidden" name="action" value="demo">
+    <button type="submit" class="secondary">载入演示数据</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>数据预览</h2>
+  <table>
+    <thead>
+      <tr><th>细胞编号</th><th>前 8 维归一化特征</th></tr>
+    </thead>
+    <tbody>
+      {% for cell_id, vector in preview %}
+        <tr><td>{{ cell_id }}</td><td>{{ vector[:8] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

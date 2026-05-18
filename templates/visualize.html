@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>可视化展示</h1>
+  <p>展示单细胞二维投影、表达热力图和当前数据集概览。</p>
+</header>
+
+<section class="stats">
+  <article class="stat">
+    <span>细胞数量</span>
+    <strong>{{ viz.summary.cell_count }}</strong>
+  </article>
+  <article class="stat">
+    <span>特征维度</span>
+    <strong>{{ viz.summary.gene_count }}</strong>
+  </article>
+  <article class="stat">
+    <span>展示点数</span>
+    <strong>{{ viz.summary.shown_points }}</strong>
+  </article>
+  <article class="stat">
+    <span>平均表达</span>
+    <strong>{{ "%.4f"|format(viz.summary.mean_expression) }}</strong>
+  </article>
+</section>
+
+<section class="viz-layout">
+  <article class="panel">
+    <h2>细胞二维投影</h2>
+    <div class="scatter-wrap">
+      <svg class="scatter" viewBox="0 0 800 400" role="img" aria-label="细胞二维投影散点图">
+        <line x1="40" y1="360" x2="780" y2="360" class="axis"></line>
+        <line x1="40" y1="20" x2="40" y2="360" class="axis"></line>
+        {% for point in viz.points %}
+          <circle class="group-{{ point.group }}" cx="{{ point.x }}" cy="{{ point.y }}" r="5">
+            <title>{{ point.id }}</title>
+          </circle>
+        {% endfor %}
+        <text x="390" y="392" class="axis-label">PC1</text>
+        <text x="8" y="200" class="axis-label">PC2</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="dot group-0"></i>簇 1</span>
+      <span><i class="dot group-1"></i>簇 2</span>
+      <span><i class="dot group-2"></i>簇 3</span>
+      <span><i class="dot group-3"></i>簇 4</span>
+      <span><i class="dot group-4"></i>簇 5</span>
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>表达热力图</h2>
+    <div class="heatmap">
+      <div class="heat-head"></div>
+      {% for gene in viz.genes %}
+        <div class="heat-gene">{{ gene }}</div>
+      {% endfor %}
+      {% for row in viz.heatmap %}
+        <div class="heat-cell">{{ row.cell_id }}</div>
+        {% for value in row.expr %}
+          <div class="heat-box" style="--v: {{ value }}"></div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

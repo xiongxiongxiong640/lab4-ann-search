@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>用户管理</h1>
+  <p>管理员可查看系统用户与角色。</p>
+</header>
+<section class="panel">
+  <table>
+    <thead><tr><th>账号</th><th>角色</th></tr></thead>
+    <tbody>
+      {% for username, user in users.items() %}
+        <tr><td>{{ username }}</td><td>{{ user.role }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
