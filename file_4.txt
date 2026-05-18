@@ -1,1 +1,1 @@
-File 4 content - version 1
+B2 modified file_4.txt - enhanced features
